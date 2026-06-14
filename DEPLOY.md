@@ -24,8 +24,9 @@ gh repo rename <new-name> --repo appleweiping/content-flywheel
 ## 2. Vercel landing page (static, zero build)
 
 `web/` is a single static `index.html` + `vercel.json`. No framework, no build
-step, so Vercel just serves it. There is **no local Vercel auth on this machine**
-(`~/.vercel` is absent and the CLI is not on PATH), so pick one:
+step, so Vercel just serves it. It was deployed via the Vercel CLI (already
+authenticated as `appleweiping`, team `weiping-yan-s-projects`). To redeploy, or
+if you prefer the dashboard, any of:
 
 **Option A — dashboard import (no CLI, recommended):**
 1. Go to https://vercel.com/new
@@ -49,15 +50,17 @@ npx vercel deploy --prod --yes
 
 ## 3. Verify (your SOP: confirm HTTP 200)
 
-`content-flywheel.vercel.app` is the desired alias, not guaranteed. Use whatever
-URL Vercel returns after import (Option A is the only path on this machine, since
-no Vercel token/auth is present here).
+Live (deployed 2026-06-14, verified HTTP 200): https://content-flywheel-delta.vercel.app
 
 ```bash
-curl -s -o NUL -w "%{http_code}\n" https://<your-deployed-url>
+curl -s -o NUL -w "%{http_code}\n" https://content-flywheel-delta.vercel.app
 ```
 
-A `200` means it is live. Only after that, optionally add the live URL to the
-README nav and the landing hero. Do not add it earlier, to avoid shipping a dead
-link. Reminder: if Vercel Root Directory is left at the repo root instead of
-`web`, it will serve the Markdown files instead of the landing page.
+Deployed via CLI as project `content-flywheel` under team `weiping-yan-s-projects`.
+Re-deploy after changes with:
+
+```bash
+vercel deploy "web" --prod --yes --project content-flywheel --scope weiping-yan-s-projects
+```
+
+Reminder: keep Root Directory = `web` (or pass the `web` path), else it serves the Markdown.

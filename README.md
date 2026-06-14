@@ -10,7 +10,7 @@
 
 [![license](https://img.shields.io/badge/license-MIT-2fae6a)](./LICENSE) [![format](https://img.shields.io/badge/format-SKILL.md-3178c6)](./SKILL.md) [![local-first](https://img.shields.io/badge/local--first-no%20backend-0e7c66)]() [![works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex-555)]()
 
-[Skill](./SKILL.md) · [Rubric](./skill/rubric.md) · [Deploy](./DEPLOY.md) · [中文](#中文-chinese) · [Credits](#credits--lineage)
+[Live site](https://content-flywheel-delta.vercel.app) · [Skill](./SKILL.md) · [Rubric](./skill/rubric.md) · [Deploy](./DEPLOY.md) · [中文](#中文-chinese) · [Credits](#credits--lineage)
 
 </div>
 
