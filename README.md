@@ -1,8 +1,6 @@
 <div align="center">
 
-<!-- Banner pending: gpt-image-2/1 channel returned 503 at build time. Regenerate when it recovers:
-       python D:\Company\.banner-gen\gen_flywheel.py
-     then restore here:  <img src="./assets/banner.png" width="100%" /> -->
+<img src="./assets/banner.png" alt="Content Flywheel — turn every post into a calibrated experiment" width="100%" />
 
 # Content Flywheel · 内容飞轮
 
@@ -101,7 +99,7 @@ content-flywheel/
 ├── examples/
 │   └── three-body-bilibili.md   a worked specialization (AI-anime on B站)
 ├── web/                     static landing page (deploys to Vercel, no build)
-├── assets/                  house-style banner.png (added once image API recovers)
+├── assets/banner.png
 ├── DEPLOY.md
 └── LICENSE
 ```
