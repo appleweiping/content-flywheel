@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "content-flywheel"
+version = "0.2.0"
+description = "Log blind predictions for your posts and measure how calibrated they are."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Weiping Yan" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["content-creators", "forecasting", "calibration", "spearman"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.6"]
+test = ["pytest>=7", "matplotlib>=3.6"]
+
+[project.scripts]
+flywheel = "content_flywheel.cli:main"
+
+[project.urls]
+Source = "https://github.com/appleweiping/content-flywheel"
+
+[tool.hatch.build.targets.wheel]
+packages = ["content_flywheel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

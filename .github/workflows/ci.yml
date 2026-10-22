@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e ".[test]"
+      - run: python -m pytest
+      - name: Command line smoke test
+        run: |
+          flywheel report examples/synthetic_posts.csv --png /tmp/calibration.png
+          flywheel gate examples/synthetic_posts.csv --new score_v2
+          test -s /tmp/calibration.png
+      - name: Synthetic example is reproducible
+        run: |
+          python examples/make_synthetic.py
+          git diff --exit-code examples/synthetic_posts.csv

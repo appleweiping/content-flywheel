@@ -1,7 +1,7 @@
 # Rubric (living document / single source of truth)
 
 This is **your account's** rubric, not a universal template. It evolves with your
-real data through the validation gate (see law 2). Each dimension is 0 to 10.
+real data, and changes only through `flywheel gate` (see below). Each dimension is 0 to 10.
 Total = Σ(dimension × weight). Weights sum to 1.0.
 
 > Default platform/niche: set during init. The defaults below are a generic
@@ -35,20 +35,18 @@ proportionally out of the existing dimensions, never bolted on top.
 | D7 | (e.g. topic timing / trend fit) | 0.00 | | |
 | D8 | (e.g. title hit-rate / follower conversion) | 0.00 | | |
 
-## The validation gate (rule for changing this rubric)
+## Changing this rubric
 
-Before adding, editing, or removing any dimension or weight, run this. Otherwise
-reject the change.
+Before adding, editing, or removing a dimension or weight:
 
-1. Take every historical sample that has real outcome data (need ≥5).
-2. Re-score them with the **new** rubric to produce a predicted ranking.
-3. Compare to the actual-outcome ranking (e.g. by retention or save rate).
-4. New rubric agrees with reality on ≥4 of 5 samples → accept and ship.
-   Otherwise → reject, keep the old rubric.
-5. On accept, log one line below and save one durable cross-sample note to memory.
+1. Re-score every past post that has real numbers with the new rubric, into a new
+   column of `posts.csv` (e.g. `score_v2`). You need at least 5 such posts.
+2. Run `flywheel gate posts.csv --new score_v2`.
+3. Adopt the new rubric only if the gate says "Adopt". Otherwise keep this one.
+4. Log the change below, including the two Spearman values the gate printed.
 
 ## Changelog
 
-| Date | Change | Gate result (x/5) | By |
-|------|--------|-------------------|----|
-| (init) | v1 (6 dims + 2 open slots) | not calibrated (samples < 5) | content-flywheel |
+| Date | Change | Gate (old vs new Spearman) |
+|------|--------|----------------------------|
+| (init) | v1: 6 dimensions + 2 open slots | not tested yet (fewer than 5 posts) |

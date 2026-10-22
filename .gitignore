@@ -1,20 +1,17 @@
-# dependencies / tooling
-node_modules/
-.pnpm-store/
-
-# vercel
-.vercel/
-
-# os / editor junk
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+*.tmp
 .DS_Store
 Thumbs.db
-desktop.ini
-*.swp
 .idea/
 .vscode/
 
-# local working state (creators keep their own logs private by default)
-skill/log/
-*.local.md
-.env
-.env.*
+# creators keep their own logs private by default
+posts.csv
+log/

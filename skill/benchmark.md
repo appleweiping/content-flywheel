@@ -1,8 +1,8 @@
 # Benchmark anchors
 
-Import 5 to 10 anchors before trusting predictions, or early forecasts carry
-roughly +/-50% error. Anchors = other people's wins (learn structure) + your own
-best/worst (learn yourself).
+Collect 5 to 10 anchors before trusting your predictions; without them the first
+forecasts are mostly guesswork. Anchors are other people's wins (to learn
+structure) and your own best and worst posts (to learn your baseline).
 
 ## Other accounts (learn structure)
 

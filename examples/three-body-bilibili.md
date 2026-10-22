@@ -1,8 +1,8 @@
 # Example profile · AI-anime on B站 (《三体》IP)
 
-A worked specialization showing how the generic rubric becomes account-specific.
-This is the profile the author runs alongside a `video-creation-suite` pipeline
-(原创 / 二创 / 分析). Treat it as an illustration, not a prescription.
+A worked example of turning the generic rubric into an account-specific one, for an
+AI-animation channel on Bilibili built around the Three-Body novels. Treat it as an
+illustration, not a prescription.
 
 ## Platform metrics that matter (B站)
 
@@ -23,13 +23,3 @@ And a platform dimension worth testing as D7:
 
 - **D7 · 弹幕设计 (danmaku bait).** Did you plant a line people will 接龙 or argue
   about? On B站 danmaku is a retention multiplier, not just a vanity metric.
-
-## Production hand-off
-
-Score and lock the prediction on the rendered draft from your pipeline *before*
-upload. The upgrade path for voice and reach:
-
-- Voice: Edge-TTS → CosyVoice / F5-TTS character cloning (consistent 罗辑 voice).
-- Reach: WhisperX multilingual subtitles to take the work to YouTube.
-
-(See [voice-pro](https://github.com/abus-aikorea/voice-pro).)
